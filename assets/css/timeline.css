@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Timeline (About Page)
+   ========================================================================== */
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-left: var(--space-2xl);
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--color-border);
+}
+
+.timeline__item {
+    position: relative;
+    margin-bottom: var(--space-2xl);
+}
+
+.timeline__item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline__card {
+    background-color: var(--color-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border-light);
+}
+
+.timeline__dot {
+    position: absolute;
+    left: calc(var(--space-2xl) * -1 + 2px);
+    top: var(--space-lg);
+    width: 14px;
+    height: 14px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
+    border: 3px solid var(--color-bg);
+    box-shadow: 0 0 0 2px var(--color-primary);
+    z-index: 1;
+}
+
+.timeline__period {
+    display: inline-block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    padding: 0.2em 0.75em;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-sm);
+}
+
+.timeline__title {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-xs);
+}
+
+.timeline__org {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-light);
+    margin-bottom: var(--space-sm);
+}
+
+.timeline__desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    line-height: var(--line-height-relaxed);
+}
+
+/* About intro section */
+.about-intro__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3xl);
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .about-intro__grid {
+        grid-template-columns: 0.8fr 1.2fr;
+    }
+}
+
+.about-intro__photo {
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .timeline {
+        padding-left: var(--space-3xl);
+    }
+
+    .timeline::before {
+        left: 12px;
+    }
+
+    .timeline__dot {
+        left: calc(var(--space-3xl) * -1 + 5px);
+    }
+}

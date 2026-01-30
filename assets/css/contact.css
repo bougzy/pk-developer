@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Contact Page
+   ========================================================================== */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3xl);
+}
+
+@media (min-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+    }
+}
+
+/* Form */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.contact-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.contact-form__field label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+}
+
+.contact-form__field label span {
+    color: var(--color-error);
+}
+
+.contact-form__field input,
+.contact-form__field textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: var(--font-size-base);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.contact-form__field input:focus,
+.contact-form__field textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.15);
+    outline: none;
+}
+
+.contact-form__field input[aria-invalid="true"],
+.contact-form__field textarea[aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+.contact-form__field input[aria-invalid="true"]:focus,
+.contact-form__field textarea[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.contact-form__field textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+/* Error messages */
+.contact-form__error {
+    font-size: var(--font-size-sm);
+    color: var(--color-error);
+    min-height: 1.25em;
+}
+
+/* Honeypot */
+.contact-form__hp {
+    position: absolute;
+    left: -9999px;
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+}
+
+/* Submit button states */
+.contact-form__submit {
+    align-self: flex-start;
+}
+
+.contact-form__submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.contact-form__submit-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+/* Status messages */
+.contact-form__status {
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.contact-form__status--success {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.contact-form__status--error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* Contact info sidebar */
+.contact-info h2 {
+    margin-bottom: var(--space-sm);
+}
+
+.contact-info__intro {
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-xl);
+}
+
+.contact-info__items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+}
+
+.contact-info__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+}
+
+.contact-info__item .icon-box {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.contact-info__item strong {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-xs);
+}
+
+.contact-info__item a,
+.contact-info__item span {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+}
+
+.contact-info__item a:hover {
+    color: var(--color-primary);
+}
+
+.contact-info__social {
+    margin-bottom: var(--space-xl);
+}
+
+.contact-info__social h3 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-md);
+}
+
+.contact-info__response {
+    background-color: var(--color-bg-alt);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+}
+
+.contact-info__response p {
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.contact-info__response p:last-child {
+    margin-bottom: 0;
+}

@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Scroll Animations
+   ========================================================================== */
+
+/* Scroll reveal base */
+[data-animate] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+[data-animate="fade-up"].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+[data-animate="fade-in"] {
+    transform: none;
+}
+
+[data-animate="fade-in"].is-visible {
+    opacity: 1;
+}
+
+[data-animate="fade-left"] {
+    transform: translateX(-20px);
+}
+
+[data-animate="fade-left"].is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+[data-animate="fade-right"] {
+    transform: translateX(20px);
+}
+
+[data-animate="fade-right"].is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+[data-animate="scale-in"] {
+    transform: scale(0.95);
+}
+
+[data-animate="scale-in"].is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Stagger delays */
+[data-animate-delay="100"] { transition-delay: 100ms; }
+[data-animate-delay="200"] { transition-delay: 200ms; }
+[data-animate-delay="300"] { transition-delay: 300ms; }
+[data-animate-delay="400"] { transition-delay: 400ms; }
+[data-animate-delay="500"] { transition-delay: 500ms; }
+[data-animate-delay="600"] { transition-delay: 600ms; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    [data-animate] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
